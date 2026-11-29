@@ -11,7 +11,7 @@
 [![Open in browser](https://img.shields.io/badge/Web-Open%20in%20browser-006dde?style=for-the-badge)](https://pod.mapier.ai/console)
 
 [![Newest release](https://img.shields.io/github/v/release/Mapier-Labs/pod-console-releases?style=flat-square&label=release&color=000000)](../../releases/latest)
-[![Alpha](https://img.shields.io/badge/status-alpha-006dde?style=flat-square)](https://mapier.ai/pod/download)
+[![Alpha](https://img.shields.io/badge/status-alpha-006dde?style=flat-square)](https://mapier.ai/pod/console/download)
 [![Website](https://img.shields.io/badge/mapier.ai-000000?style=flat-square)](https://mapier.ai/pod/console)
 [![Discord](https://img.shields.io/badge/Discord-000000?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/kufxuDw4hq)
 
@@ -34,7 +34,7 @@ Every link is the newest release.
 | **Linux, `mpod` alone** | x86_64 | [`mpod-linux-x86_64.tar.gz`](https://pod.mapier.ai/releases/download/mpod-linux-x86_64.tar.gz) |
 | **Windows** | Coming later. | [Use the console in your browser](https://pod.mapier.ai/console) meanwhile. |
 
-The [download page](https://mapier.ai/pod/download) has the same files. Older versions are under [Releases](../../releases).
+The [download page](https://mapier.ai/pod/console/download) has the same files. Older versions are under [Releases](../../releases).
 
 ## Install
 
@@ -119,7 +119,7 @@ The file names carry no version, so `https://pod.mapier.ai/releases/download/<fi
 - [Pod Console](https://mapier.ai/pod/console): what it is and what it does
 - [Release notes](../../releases): what changed in each version
 - [Mapier Pod](https://mapier.ai/pod): computers and phones for agents
-- [Discord](https://discord.gg/kufxuDw4hq): questions and setup help
+- [Discord](https://discord.gg/kufxuDw4hq): the community
 - [Report a bug](../../issues/new/choose) in this repository's issues
 
 <div align="center">
