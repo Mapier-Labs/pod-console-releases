@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Download page
+    url: https://mapier.ai/pod/console/download
+    about: Every build of the newest release, and how to install it.
+  - name: Discord
+    url: https://discord.gg/kufxuDw4hq
+    about: The community.
