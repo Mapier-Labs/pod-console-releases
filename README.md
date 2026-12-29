@@ -30,8 +30,9 @@ Every link is the newest release.
 | System | Needs | Download |
 | --- | --- | --- |
 | **macOS** | A Mac with Apple Silicon. Signed and notarized. | [`mapier-pod-console-macos-aarch64.dmg`](https://pod.mapier.ai/releases/download/mapier-pod-console-macos-aarch64.dmg) |
-| **Linux** | x86_64, Ubuntu 22.04 or newer, or any distribution with glibc 2.35 or newer. | [`mapier-pod-console-linux-x86_64.tar.gz`](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.tar.gz) |
-| **Linux, `mpod` alone** | x86_64 | [`mpod-linux-x86_64.tar.gz`](https://pod.mapier.ai/releases/download/mpod-linux-x86_64.tar.gz) |
+| **Linux, x86_64** | glibc 2.28 or newer, such as Ubuntu 20.04. | [`mapier-pod-console-linux-x86_64.tar.gz`](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.tar.gz) |
+| **Linux, ARM64** | glibc 2.28 or newer. | [`mapier-pod-console-linux-aarch64.tar.gz`](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-aarch64.tar.gz) |
+| **Linux, `mpod` alone** | x86_64 or ARM64 | [`mpod-linux-x86_64.tar.gz`](https://pod.mapier.ai/releases/download/mpod-linux-x86_64.tar.gz), [`mpod-linux-aarch64.tar.gz`](https://pod.mapier.ai/releases/download/mpod-linux-aarch64.tar.gz) |
 | **Windows** | Coming later. | [Use the console in your browser](https://pod.mapier.ai/console) meanwhile. |
 
 The [download page](https://mapier.ai/pod/console/download) has the same files. Older versions are under [Releases](../../releases).
@@ -45,15 +46,15 @@ The [download page](https://mapier.ai/pod/console/download) has the same files. 
 
 ### Linux
 
-Download the newest release, unpack it and install it:
+One command downloads the newest release for x86_64 or ARM64, checks it and installs it:
 
 ```sh
-curl -fsSL https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.tar.gz \
-  | tar -xz
-./mapier-pod-console/install.sh
+curl -fsSL https://pod.mapier.ai/console/install.sh | sh
 ```
 
-It needs no root: it adds the launcher entry and runs `mpod` as a user service. To check the archive before you install it, see [Verify a download](#verify-a-download).
+Run it as yourself, not as root: it adds the launcher entry and runs `mpod` as a user service. To check and install the archive by hand, see [Verify a download](#verify-a-download).
+
+To install `mpod` without its service, end the command with `| sh -s -- --no-service`. To remove the app, end it with `| sh -s -- --uninstall`; `mpod` stays.
 
 ### `mpod` alone, on a server
 
@@ -73,6 +74,10 @@ curl -fsSL https://pod.mapier.ai/releases/mpod/install.sh | sh -s -- --no-servic
 
 The same console, with nothing to install: [pod.mapier.ai/console](https://pod.mapier.ai/console).
 
+### Updates
+
+The desktop app updates itself and `mpod`. To update `mpod` yourself, run `mpod update`; your terminals keep running.
+
 ## Verify a download
 
 Each release has one `SHA256SUMS` file, with the SHA-256 of every other file in it. Use the one from the same release as your download. `--ignore-missing` skips the files you did not download.
@@ -84,7 +89,7 @@ curl -fsSLO https://pod.mapier.ai/releases/download/SHA256SUMS
 shasum -a 256 --ignore-missing -c SHA256SUMS
 ```
 
-**Linux**, which unpacks and installs the app only if the archive matches:
+**Linux**, which unpacks and installs the app only if the archive matches. On ARM64, write `aarch64` for `x86_64`:
 
 ```sh
 curl -fsSLO https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.tar.gz
@@ -102,8 +107,9 @@ A good download prints its name and `OK`. If it prints `FAILED`, do not install 
 | File | What it is |
 | --- | --- |
 | `mapier-pod-console-macos-aarch64.dmg` | The macOS installer |
-| `mapier-pod-console-linux-x86_64.tar.gz` | The Linux app |
+| `mapier-pod-console-linux-*.tar.gz` | The Linux app, for x86_64 and ARM64 |
 | `mpod-*.tar.gz` | `mpod` alone, one archive per system |
+| `app-install.sh` | The one-line installer for the Linux app |
 | `install.sh` | The installer for `mpod` alone |
 | `SHA256SUMS` | The checksums of every other file |
 | `changelog.md` | What changed, release by release |
