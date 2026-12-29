@@ -30,8 +30,8 @@ Every link is the newest release.
 | System | Needs | Download |
 | --- | --- | --- |
 | **macOS** | A Mac with Apple Silicon. Signed and notarized. | [`mapier-pod-console-macos-aarch64.dmg`](https://pod.mapier.ai/releases/download/mapier-pod-console-macos-aarch64.dmg) |
-| **Linux, x86_64** | glibc 2.28 or newer, such as Ubuntu 20.04. | [`mapier-pod-console-linux-x86_64.tar.gz`](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.tar.gz) |
-| **Linux, ARM64** | glibc 2.28 or newer. | [`mapier-pod-console-linux-aarch64.tar.gz`](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-aarch64.tar.gz) |
+| **Linux, x86_64** | glibc 2.28 or newer, such as Ubuntu 20.04, with libxcb and libxkbcommon. | [`mapier-pod-console-linux-x86_64.tar.gz`](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.tar.gz) |
+| **Linux, ARM64** | glibc 2.28 or newer, with libxcb and libxkbcommon. | [`mapier-pod-console-linux-aarch64.tar.gz`](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-aarch64.tar.gz) |
 | **Linux, `mpod` alone** | x86_64 or ARM64 | [`mpod-linux-x86_64.tar.gz`](https://pod.mapier.ai/releases/download/mpod-linux-x86_64.tar.gz), [`mpod-linux-aarch64.tar.gz`](https://pod.mapier.ai/releases/download/mpod-linux-aarch64.tar.gz) |
 | **Windows** | Coming later. | [Use the console in your browser](https://pod.mapier.ai/console) meanwhile. |
 
@@ -52,7 +52,7 @@ One command downloads the newest release for x86_64 or ARM64, checks it and inst
 curl -fsSL https://pod.mapier.ai/console/install.sh | sh
 ```
 
-Run it as yourself, not as root: it adds the launcher entry and runs `mpod` as a user service. To check and install the archive by hand, see [Verify a download](#verify-a-download).
+Run it as yourself, not as root: it adds the launcher entry and runs `mpod` as a user service. On X11 the app also needs libxkbcommon-x11, and the installer tells you if it is missing. To check and install the archive by hand, see [Verify a download](#verify-a-download).
 
 To install `mpod` without its service, end the command with `| sh -s -- --no-service`. To remove the app, end it with `| sh -s -- --uninstall`; `mpod` stays.
 
@@ -77,6 +77,8 @@ The same console, with nothing to install: [pod.mapier.ai/console](https://pod.m
 ### Updates
 
 The desktop app updates itself and `mpod`. To update `mpod` yourself, run `mpod update`; your terminals keep running.
+
+On a server, `mpod` installed with its service updates itself every hour. To turn that off, end its install command with `| sh -s -- --no-auto-update`.
 
 ## Verify a download
 
