@@ -32,6 +32,9 @@ Every link is the newest release.
 | **macOS** | A Mac with Apple Silicon. Signed and notarized. | [`mapier-pod-console-macos-aarch64.dmg`](https://pod.mapier.ai/releases/download/mapier-pod-console-macos-aarch64.dmg) |
 | **Linux, x86_64** | glibc 2.28 or newer, such as Ubuntu 20.04, with libxcb and libxkbcommon. | [`mapier-pod-console-linux-x86_64.tar.gz`](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.tar.gz) |
 | **Linux, ARM64** | glibc 2.28 or newer, with libxcb and libxkbcommon. | [`mapier-pod-console-linux-aarch64.tar.gz`](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-aarch64.tar.gz) |
+| **Debian, Ubuntu** | Debian 11, Ubuntu 20.04 or newer. | [`.deb` for x86_64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.deb), [for ARM64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-aarch64.deb) |
+| **Fedora, Rocky Linux** | Fedora 41, Rocky Linux 8 or newer. | [`.rpm` for x86_64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.rpm), [for ARM64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-aarch64.rpm) |
+| **Linux, one file** | An AppImage or a Flatpak, for any desktop with glibc 2.28 or newer. | [`.AppImage` for x86_64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.AppImage), [for ARM64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-aarch64.AppImage)<br>[`.flatpak` for x86_64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.flatpak), [for ARM64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-aarch64.flatpak) |
 | **Linux, `mpod` alone** | x86_64 or ARM64 | [`mpod-linux-x86_64.tar.gz`](https://pod.mapier.ai/releases/download/mpod-linux-x86_64.tar.gz), [`mpod-linux-aarch64.tar.gz`](https://pod.mapier.ai/releases/download/mpod-linux-aarch64.tar.gz) |
 | **Windows** | Coming later. | [Use the console in your browser](https://pod.mapier.ai/console) meanwhile. |
 
@@ -56,6 +59,15 @@ Run it as yourself, not as root: it adds the launcher entry and runs `mpod` as a
 
 To install `mpod` without its service, end the command with `| sh -s -- --no-service`. To remove the app, end it with `| sh -s -- --uninstall`; `mpod` stays.
 
+On Debian, Ubuntu, Fedora or Rocky Linux you can install the package instead. It adds Mapier's repository, so your system's updates bring new versions:
+
+```sh
+sudo apt install ./mapier-pod-console-linux-x86_64.deb   # Debian, Ubuntu
+sudo dnf install ./mapier-pod-console-linux-x86_64.rpm   # Fedora, Rocky Linux
+```
+
+Use one way only: remove the app the first command installed, and its `mpod`, before you install the package.
+
 ### `mpod` alone, on a server
 
 One command downloads `mpod`, checks it and runs it as a service:
@@ -76,7 +88,7 @@ The same console, with nothing to install: [pod.mapier.ai/console](https://pod.m
 
 ### Updates
 
-The desktop app updates itself and `mpod`. To update `mpod` yourself, run `mpod update`; your terminals keep running.
+The desktop app updates itself and `mpod`. If you installed the `.deb` or the `.rpm`, `apt` or `dnf` updates both. For an AppImage or a Flatpak, download the new file. To update `mpod` yourself, run `mpod update`; your terminals keep running.
 
 On a server, `mpod` installed with its service updates itself every hour. To turn that off, end its install command with `| sh -s -- --no-auto-update`.
 
@@ -110,12 +122,15 @@ A good download prints its name and `OK`. If it prints `FAILED`, do not install 
 | --- | --- |
 | `mapier-pod-console-macos-aarch64.dmg` | The macOS installer |
 | `mapier-pod-console-linux-*.tar.gz` | The Linux app, for x86_64 and ARM64 |
+| `mapier-pod-console-linux-*.deb`, `*.rpm` | The Linux app and `mpod` as a package |
+| `mapier-pod-console-linux-*.AppImage`, `*.flatpak` | The Linux app as one file |
 | `mpod-*.tar.gz` | `mpod` alone, one archive per system |
 | `app-install.sh` | The one-line installer for the Linux app |
 | `install.sh` | The installer for `mpod` alone |
 | `SHA256SUMS` | The checksums of every other file |
 | `changelog.md` | What changed, release by release |
 | `mapier-pod-console-macos-aarch64.tar.gz` | The macOS app, for the app's own updater |
+| `apt-*`, `rpm-*`, `mapier-pod-console.asc`, `mapier-pod-console.pgp` | The package repository for apt and dnf, and its key |
 | `*-manifest.json` | What the updaters read |
 
 "Source code" on a release is this repository, made by GitHub. It is not the app's source.
