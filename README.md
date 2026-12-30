@@ -30,11 +30,11 @@ Every link is the newest release.
 | System | Needs | Download |
 | --- | --- | --- |
 | **macOS** | A Mac with Apple Silicon. Signed and notarized. | [`mapier-pod-console-macos-aarch64.dmg`](https://pod.mapier.ai/releases/download/mapier-pod-console-macos-aarch64.dmg) |
-| **Linux, x86_64** | glibc 2.28 or newer, such as Ubuntu 20.04, with libxcb and libxkbcommon. | [`mapier-pod-console-linux-x86_64.tar.gz`](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.tar.gz) |
+| **Linux, x86_64** | glibc 2.28 or newer, with libxcb and libxkbcommon. | [`mapier-pod-console-linux-x86_64.tar.gz`](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.tar.gz) |
 | **Linux, ARM64** | glibc 2.28 or newer, with libxcb and libxkbcommon. | [`mapier-pod-console-linux-aarch64.tar.gz`](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-aarch64.tar.gz) |
-| **Debian, Ubuntu** | Debian 11, Ubuntu 20.04 or newer. | [`.deb` for x86_64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.deb), [for ARM64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-aarch64.deb) |
+| **Debian, Ubuntu** | Debian 12, Ubuntu 22.04 or newer. | [`.deb` for x86_64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.deb), [for ARM64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-aarch64.deb) |
 | **Fedora, Rocky Linux** | Fedora 41, Rocky Linux 8 or newer. | [`.rpm` for x86_64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.rpm), [for ARM64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-aarch64.rpm) |
-| **Linux, one file** | An AppImage or a Flatpak, for any desktop with glibc 2.28 or newer. | [`.AppImage` for x86_64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.AppImage), [for ARM64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-aarch64.AppImage)<br>[`.flatpak` for x86_64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.flatpak), [for ARM64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-aarch64.flatpak) |
+| **Linux, one file** | The AppImage needs glibc 2.28 or newer, FUSE 3, libEGL or a Vulkan driver, and libxkbcommon-x11 on X11. The Flatpak needs Flatpak, and fetches its runtime from Flathub. | [`.AppImage` for x86_64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.AppImage), [for ARM64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-aarch64.AppImage)<br>[`.flatpak` for x86_64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-x86_64.flatpak), [for ARM64](https://pod.mapier.ai/releases/download/mapier-pod-console-linux-aarch64.flatpak) |
 | **Linux, `mpod` alone** | x86_64 or ARM64 | [`mpod-linux-x86_64.tar.gz`](https://pod.mapier.ai/releases/download/mpod-linux-x86_64.tar.gz), [`mpod-linux-aarch64.tar.gz`](https://pod.mapier.ai/releases/download/mpod-linux-aarch64.tar.gz) |
 | **Windows** | Coming later. | [Use the console in your browser](https://pod.mapier.ai/console) meanwhile. |
 
@@ -66,7 +66,12 @@ sudo apt install ./mapier-pod-console-linux-x86_64.deb   # Debian, Ubuntu
 sudo dnf install ./mapier-pod-console-linux-x86_64.rpm   # Fedora, Rocky Linux
 ```
 
-Use one way only: remove the app the first command installed, and its `mpod`, before you install the package.
+Use one way only. If you used the first command, remove the app and its `mpod` before you install the package. This ends the terminals that run in `mpod`; your settings stay:
+
+```sh
+curl -fsSL https://pod.mapier.ai/console/install.sh | sh -s -- --uninstall
+curl -fsSL https://pod.mapier.ai/releases/mpod/install.sh | sh -s -- --uninstall
+```
 
 ### `mpod` alone, on a server
 
